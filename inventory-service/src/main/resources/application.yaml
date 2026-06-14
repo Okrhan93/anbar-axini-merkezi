@@ -6,8 +6,8 @@ spring:
     name: inventory-service
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres?createDatabaseIfNotExist=true
-    username: postgres
-    password: Baki112c
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: update
