@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+
+  mysql-product:
+    image: mysql:8.0
+    container_name: mysql-product
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: product_db
+    ports:
+      - "3307:3306"
+    networks:
+      - warehouse-network
+
+  mysql-inventory:
+    image: mysql:8.0
+    container_name: mysql-inventory
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: inventory_db
+    ports:
+      - "3308:3306"
+    networks:
+      - warehouse-network
+
+  mysql-movement:
+    image: mysql:8.0
+    container_name: mysql-movement
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: movement_db
+    ports:
+      - "3309:3306"
+    networks:
+      - warehouse-network
+
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql-product
+    networks:
+      - warehouse-network
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: inventory-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mysql-inventory
+      - movement-service
+    networks:
+      - warehouse-network
+
+  movement-service:
+    build: ./movement-service
+    container_name: movement-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - mysql-movement
+    networks:
+      - warehouse-network
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - product-service
+      - inventory-service
+      - movement-service
+    networks:
+      - warehouse-network
+
+networks:
+  warehouse-network:
+    driver: bridge

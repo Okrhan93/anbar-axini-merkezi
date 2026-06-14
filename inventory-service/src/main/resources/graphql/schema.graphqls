@@ -1,0 +1,19 @@
+type Inventory {
+    id: ID
+    productId: ID
+    quantity: Int
+    minThreshold: Int
+    lastUpdated: String
+}
+
+type Query {
+    getAllInventory: [Inventory]
+    getInventoryByProductId(productId: ID): Inventory
+    getLowStockItems: [Inventory]
+}
+
+type Mutation {
+    createInventory(productId: ID, quantity: Int, minThreshold: Int): Inventory
+    addStock(productId: ID, quantity: Int): Inventory
+    removeStock(productId: ID, quantity: Int): Inventory
+}

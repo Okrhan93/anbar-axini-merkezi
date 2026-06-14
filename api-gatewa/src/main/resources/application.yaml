@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: product-service
+          uri: [product-service](http://product-service:8081)
+          predicates:
+            - Path=/api/products/**
+
+        - id: inventory-service
+          uri: [inventory-service](http://inventory-service:8082)
+          predicates:
+            - Path=/api/inventory/**
+
+        - id: inventory-graphql
+          uri: [inventory-service](http://inventory-service:8082)
+          predicates:
+            - Path=/graphql
+
+        - id: movement-service
+          uri: [movement-service](http://movement-service:8083)
+          predicates:
+            - Path=/api/movements/**
